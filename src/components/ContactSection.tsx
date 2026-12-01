@@ -9,8 +9,6 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 
-const WEB3FORMS_ACCESS_KEY = "d637843b-ba24-444c-82d7-f296deaceea5";
-
 const contactSchema = z.object({
   name: z
     .string()
@@ -63,14 +61,13 @@ const ContactSection = () => {
   const onSubmit = async (data: ContactFormValues) => {
     setStatus("idle");
     try {
-      const response = await fetch("https://api.web3forms.com/submit", {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
         body: JSON.stringify({
-          access_key: WEB3FORMS_ACCESS_KEY,
           name: data.name,
           email: data.email,
           subject: data.subject,
@@ -78,9 +75,9 @@ const ContactSection = () => {
         }),
       });
 
-      const result = await response.json();
+      const result = await response.json().catch(() => null);
 
-      if (response.ok && result.success) {
+      if (response.ok && result?.success) {
         setStatus("success");
         reset();
       } else {
@@ -148,12 +145,12 @@ const ContactSection = () => {
               </a>
 
               <a
-                href="mailto:kamlesh.prasad@gmail.com"
+                href="mailto:hello@kamleshprasad.com"
                 className="flex items-center justify-between p-3.5 border border-zinc-800 bg-zinc-900/60 text-zinc-200 hover:border-zinc-500 hover:text-white transition-colors group"
               >
                 <div className="flex items-center gap-3">
                   <Mail size={16} className="text-zinc-300" />
-                  <span>kamlesh.prasad@gmail.com</span>
+                  <span>hello@kamleshprasad.com</span>
                 </div>
                 <ArrowUpRight size={14} className="opacity-50 group-hover:opacity-100 group-hover:translate-x-0.5 transition-transform" />
               </a>
@@ -293,7 +290,7 @@ const ContactSection = () => {
                 >
                   <AlertCircle className="h-5 w-5 text-red-400 shrink-0 mt-0.5" />
                   <p className="text-xs text-red-200">
-                    Unable to deliver message at this moment. Please email directly at kamlesh.prasad@gmail.com.
+                    Unable to deliver message at this moment. Please email directly at hello@kamleshprasad.com.
                   </p>
                 </div>
               )}

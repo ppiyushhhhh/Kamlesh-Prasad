@@ -79,10 +79,10 @@ const Footer = () => {
                   <span>LinkedIn Profile</span>
                 </a>
                 <a
-                  href="mailto:kamlesh.prasad@gmail.com"
+                  href="mailto:hello@kamleshprasad.com"
                   className="block text-zinc-400 hover:text-white transition-colors"
                 >
-                  kamlesh.prasad@gmail.com
+                  hello@kamleshprasad.com
                 </a>
                 <p className="text-zinc-500">Mumbai, India</p>
               </div>

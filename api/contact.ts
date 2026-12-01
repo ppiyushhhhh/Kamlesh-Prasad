@@ -10,6 +10,9 @@ import { z } from "zod";
 
 const RECIPIENT_EMAIL = "hello@kamleshprasad.com";
 const GENERIC_ERROR = "Unable to deliver message at this moment. Please try again later.";
+const SMTP_CONNECTION_TIMEOUT_MS = 10_000;
+const SMTP_GREETING_TIMEOUT_MS = 10_000;
+const SMTP_SOCKET_TIMEOUT_MS = 15_000;
 
 export const contactSchema = z.object({
   name: z
@@ -45,7 +48,8 @@ export type ContactRequest = {
 export interface SmtpConfig {
   host: string;
   port: number;
-  secure: true;
+  secure: boolean;
+  requireTLS: boolean;
   user: string;
   pass: string;
 }
@@ -65,13 +69,28 @@ export function resolveSmtpConfig(): SmtpConfig | undefined {
     return undefined;
   }
 
+  // Port 465 uses implicit TLS; port 587 (and other non-465 ports) requires STARTTLS.
+  const secure = port === 465;
+  const requireTLS = port === 587 || !secure;
+
   return {
     host,
     port,
-    secure: true,
+    secure,
+    requireTLS,
     user,
     pass,
   };
+}
+
+function getSafeErrorCode(err: unknown): string {
+  if (err && typeof err === "object" && "code" in err) {
+    const rawCode = (err as { code?: unknown }).code;
+    if (typeof rawCode === "string" && /^[A-Z0-9_]{2,32}$/.test(rawCode)) {
+      return rawCode;
+    }
+  }
+  return "UNKNOWN";
 }
 
 function sanitizeHeaderValue(value: string): string {
@@ -128,7 +147,11 @@ export async function handleContact(
   const transporter = nodemailer.createTransport({
     host: smtpConfig.host,
     port: smtpConfig.port,
-    secure: true,
+    secure: smtpConfig.secure,
+    requireTLS: smtpConfig.requireTLS,
+    connectionTimeout: SMTP_CONNECTION_TIMEOUT_MS,
+    greetingTimeout: SMTP_GREETING_TIMEOUT_MS,
+    socketTimeout: SMTP_SOCKET_TIMEOUT_MS,
     auth: {
       user: smtpConfig.user,
       pass: smtpConfig.pass,
@@ -168,9 +191,9 @@ export async function handleContact(
         message: "Message sent successfully.",
       },
     };
-  } catch {
-    // Do not log error details or SMTP configuration values that could expose credentials or host info.
-    console.error("Contact endpoint failed: unable to send email.");
+  } catch (err) {
+    // Log only safe machine error codes (e.g., EAUTH, ETIMEDOUT) without credentials or host details.
+    console.error(`Contact endpoint failed: ${getSafeErrorCode(err)}`);
     return {
       status: 502,
       payload: {

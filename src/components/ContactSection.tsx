@@ -290,7 +290,14 @@ const ContactSection = () => {
                 >
                   <AlertCircle className="h-5 w-5 text-red-400 shrink-0 mt-0.5" />
                   <p className="text-xs text-red-200">
-                    Unable to deliver message at this moment. Please email directly at hello@kamleshprasad.com.
+                    Unable to deliver message at this moment. Please email directly at{" "}
+                    <a
+                      href="mailto:hello@kamleshprasad.com"
+                      className="underline font-medium hover:text-white transition-colors"
+                    >
+                      hello@kamleshprasad.com
+                    </a>
+                    .
                   </p>
                 </div>
               )}

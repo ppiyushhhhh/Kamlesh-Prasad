@@ -55,7 +55,7 @@ describe("api/contact", () => {
     vi.restoreAllMocks();
   });
 
-  it("sends contact email via port 465 secure SMTP with fixed recipient and Reply-To", async () => {
+  it("uses implicit TLS for port 465 with SMTP timeouts, fixed recipient, and Reply-To", async () => {
     mockSendMail.mockResolvedValueOnce({ messageId: "test-msg-id" });
 
     const res = await handleContact({
@@ -76,6 +76,10 @@ describe("api/contact", () => {
       host: "smtp.zoho.test",
       port: 465,
       secure: true,
+      requireTLS: false,
+      connectionTimeout: 10000,
+      greetingTimeout: 10000,
+      socketTimeout: 15000,
       auth: {
         user: "noreply@kamleshprasad.com",
         pass: "super-secret-smtp-pass",
@@ -90,6 +94,33 @@ describe("api/contact", () => {
     expect(mailArgs.subject).toContain("CISO Advisory Inquiry");
     expect(mailArgs.text).toContain("Alex Mercer");
     expect(mailArgs.text).toContain("alex@example.com");
+  });
+
+  it("requires STARTTLS when configured for port 587", async () => {
+    process.env.SMTP_PORT = "587";
+    mockSendMail.mockResolvedValueOnce({ messageId: "starttls-msg-id" });
+
+    const res = await handleContact({
+      name: "Samira Patel",
+      email: "samira@example.com",
+      subject: "Cloud Governance",
+      message: "Testing STARTTLS configuration on port 587.",
+    });
+
+    expect(res.status).toBe(200);
+    expect(mockCreateTransport).toHaveBeenCalledWith({
+      host: "smtp.zoho.test",
+      port: 587,
+      secure: false,
+      requireTLS: true,
+      connectionTimeout: 10000,
+      greetingTimeout: 10000,
+      socketTimeout: 15000,
+      auth: {
+        user: "noreply@kamleshprasad.com",
+        pass: "super-secret-smtp-pass",
+      },
+    });
   });
 
   it("handles HTTP POST through Vercel handler and rejects non-POST methods", async () => {
@@ -168,35 +199,56 @@ describe("api/contact", () => {
     expect(mockSendMail).not.toHaveBeenCalled();
   });
 
-  it("handles SMTP transport failure without leaking credentials in logs or responses", async () => {
-    const consoleSpy = vi.spyOn(console, "error").mockImplementation(() => {});
-    mockSendMail.mockRejectedValueOnce(
-      new Error("535 Authentication failed for noreply@kamleshprasad.com at smtp.zoho.test with super-secret-smtp-pass"),
-    );
+  it("logs only safe error codes (EAUTH, ETIMEDOUT) on SMTP failure without leaking credentials", async () => {
+    const consoleSpy = vi.spyOn(console, "error").mockImplementation(() => { });
 
-    const res = await handleContact({
+    const authErr = Object.assign(
+      new Error("535 Authentication failed for noreply@kamleshprasad.com at smtp.zoho.test with super-secret-smtp-pass"),
+      { code: "EAUTH" },
+    );
+    mockSendMail.mockRejectedValueOnce(authErr);
+
+    const authRes = await handleContact({
       name: "Alex Mercer",
       email: "alex@example.com",
       subject: "Infrastructure Review",
       message: "Testing error handling path.",
     });
 
-    expect(res.status).toBe(502);
-    expect(res.payload.success).toBe(false);
+    expect(authRes.status).toBe(502);
+    expect(authRes.payload.success).toBe(false);
 
-    const serializedResponse = JSON.stringify(res.payload);
+    const timeoutErr = Object.assign(
+      new Error("Connection timeout to smtp.zoho.test:465"),
+      { code: "ETIMEDOUT" },
+    );
+    mockSendMail.mockRejectedValueOnce(timeoutErr);
+
+    const timeoutRes = await handleContact({
+      name: "Alex Mercer",
+      email: "alex@example.com",
+      subject: "Infrastructure Review",
+      message: "Testing timeout handling path.",
+    });
+
+    expect(timeoutRes.status).toBe(502);
+    expect(timeoutRes.payload.success).toBe(false);
+
+    const serializedResponse = JSON.stringify([authRes.payload, timeoutRes.payload]);
     expect(serializedResponse).not.toContain("smtp.zoho.test");
     expect(serializedResponse).not.toContain("noreply@kamleshprasad.com");
     expect(serializedResponse).not.toContain("super-secret-smtp-pass");
 
     const serializedLogs = consoleSpy.mock.calls.flat().join(" ");
+    expect(serializedLogs).toContain("EAUTH");
+    expect(serializedLogs).toContain("ETIMEDOUT");
     expect(serializedLogs).not.toContain("smtp.zoho.test");
     expect(serializedLogs).not.toContain("noreply@kamleshprasad.com");
     expect(serializedLogs).not.toContain("super-secret-smtp-pass");
   });
 
   it("returns 503 when SMTP environment variables are incomplete", async () => {
-    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.spyOn(console, "error").mockImplementation(() => { });
     delete process.env.SMTP_PASS;
 
     expect(resolveSmtpConfig()).toBeUndefined();

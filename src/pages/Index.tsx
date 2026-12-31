@@ -1,31 +1,29 @@
+import { lazy, Suspense } from "react";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
+import ExecutiveKPIs from "@/components/ExecutiveKPIs";
 import ProfileSection from "@/components/ProfileSection";
 import ExperienceSection from "@/components/ExperienceSection";
 import ExpertiseSection from "@/components/ExpertiseSection";
 import AchievementsSection from "@/components/AchievementsSection";
 import CertificationsSection from "@/components/CertificationsSection";
-import EducationSection from "@/components/EducationSection";
-import SkillsSection from "@/components/SkillsSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
-import { lazy, Suspense } from "react";
 
 const ChatWidget = lazy(() => import("@/components/ChatWidget"));
 
 const Index = () => {
   return (
-    <div className="min-h-screen w-full bg-background text-foreground antialiased selection:bg-accent selection:text-white">
+    <div className="min-h-screen w-full bg-background text-foreground antialiased">
       <Navbar />
-      <main>
+      <main id="main-content">
         <HeroSection />
+        <ExecutiveKPIs />
         <ProfileSection />
         <ExperienceSection />
         <ExpertiseSection />
         <AchievementsSection />
         <CertificationsSection />
-        <EducationSection />
-        <SkillsSection />
         <ContactSection />
       </main>
       <Footer />

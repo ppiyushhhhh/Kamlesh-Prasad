@@ -13,26 +13,24 @@ const NotFound = () => {
   return (
     <>
       <Helmet>
-        <title>Resource Not Located | Kamlesh Prasad</title>
-        <meta name="description" content="The page you are looking for could not be found on Kamlesh Prasad's website." />
+        <title>Page Not Found | Kamlesh Prasad</title>
+        <meta name="description" content="The requested page could not be found." />
         <meta name="robots" content="noindex,follow" />
       </Helmet>
-      <main className="flex min-h-screen items-center justify-center bg-[#0A0A0C] text-white p-6 tech-grid">
-        <div className="border border-zinc-800 bg-zinc-900/90 p-8 sm:p-12 text-center max-w-md w-full shadow-2xl">
-          <span className="font-mono text-xs font-bold text-zinc-400 tracking-widest uppercase block mb-3">
-            Error 404 // Invalid Route
-          </span>
-          <h1 className="text-4xl sm:text-5xl font-display font-black tracking-tight text-white mb-3">
-            Not Found
+      <main className="flex min-h-screen items-center justify-center bg-background text-foreground px-4 sm:px-6 py-16">
+        <div className="rounded-xl border border-border bg-card p-8 sm:p-10 text-center max-w-md w-full shadow-sm">
+          <p className="text-sm font-medium text-accent mb-2">404</p>
+          <h1 className="font-display text-3xl sm:text-4xl font-semibold text-foreground mb-3">
+            Page Not Found
           </h1>
-          <p className="text-zinc-400 text-sm mb-8 font-light">
-            The requested location could not be verified in this executive directory.
+          <p className="text-sm text-muted-foreground mb-7 leading-relaxed">
+            The page you are looking for is unavailable or has moved.
           </p>
           <Link
             to="/"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-white text-black font-mono text-xs font-bold uppercase tracking-wider hover:bg-zinc-200 transition-colors"
+            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:opacity-90 transition-opacity"
           >
-            <ArrowLeft size={16} />
+            <ArrowLeft size={16} strokeWidth={1.75} />
             <span>Return to Portfolio</span>
           </Link>
         </div>

@@ -1,135 +1,91 @@
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { useRef } from "react";
-import { Shield, Server, Building2, Rocket } from "lucide-react";
+
+const responsibilities = [
+  {
+    title: "Business Transformation",
+    description:
+      "Aligning enterprise ERP, CRM, and omnichannel digital platforms with long-term commercial growth across retail and real estate.",
+  },
+  {
+    title: "Enterprise Technology Strategy",
+    description:
+      "Defining multi-year IT roadmaps, hybrid cloud architectures, and ₹250M+ annual budget investments with measurable operational outcomes.",
+  },
+  {
+    title: "Cybersecurity Governance",
+    description:
+      "Directing CISO programs, Zero Trust architecture, SIEM/EDR defense, VAPT cycles, and DPDP Act 2023 compliance readiness.",
+  },
+  {
+    title: "Organizational Leadership",
+    description:
+      "Building cross-functional IT teams and managing strategic delivery partnerships with global enterprises including IBM, Dell, and Accenture.",
+  },
+];
 
 const ProfileSection = () => {
-  const ref = useRef(null);
+  const ref = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
   const inView = useInView(ref, { once: true, margin: "0px 0px -40px 0px" });
-  const isVisible = inView || shouldReduceMotion;
-
-  const metrics = [
-    { value: "22+", label: "Years Experience", sub: "Enterprise IT & Security" },
-    { value: "20+", label: "Malls Scaled", sub: "From 2 to 20+ Properties" },
-    { value: "98%", label: "Cloud Compute", sub: "SaaS, PaaS, IaaS Architecture" },
-    { value: "100%", label: "SSO Deployed", sub: "Zero Data Loss Migrations" },
-  ];
-
-  const corePillars = [
-    {
-      icon: Shield,
-      title: "IT Service Management & Asset Governance",
-      desc: "ManageEngine ServiceDesk Plus, ITIL operations, 10,000+ asset lifecycles, and SLA compliance.",
-    },
-    {
-      icon: Server,
-      title: "Cloud Infrastructure & Linux Systems",
-      desc: "AWS compute, Linux/Ubuntu administration, Nginx reverse proxy, Cloudflare DNS/WAF, and 3-Tier DC/DR.",
-    },
-    {
-      icon: Building2,
-      title: "Cyber Security & Risk Governance",
-      desc: "Zero Trust architecture, CISO leadership, SIEM/EDR, Zscaler, 4 VAPT cycles, and DPDP Act readiness.",
-    },
-    {
-      icon: Rocket,
-      title: "Digital Transformation & Platforms",
-      desc: "Enterprise ERP (SAP), Salesforce CRM, omnichannel retail architectures, AI/ML integrations, and business alignment.",
-    },
-  ];
+  const visible = inView || shouldReduceMotion;
 
   return (
-    <section id="profile" className="section-padding bg-background border-b border-border/80 scroll-mt-16">
-      <div className="container mx-auto max-w-7xl" ref={ref}>
-        {/* Section Header */}
-        <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.5 }}
-          className="flex items-center gap-3 mb-10 pb-4 border-b border-border/60"
-        >
-          <span className="font-mono text-xs font-bold text-accent tracking-widest uppercase">
-            01 / PROFILE
-          </span>
-          <span className="h-[1px] w-12 bg-accent/40" />
-          <span className="text-xs uppercase font-mono tracking-wider text-muted-foreground">
-            Executive Summary &amp; Impact
-          </span>
-        </motion.div>
-
-        {/* Editorial Two-Column Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Left Column: Big Statement + Metric Matrix */}
+    <section
+      id="profile"
+      className="section-padding bg-background border-b border-border"
+    >
+      <div ref={ref} className="container-exec">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+          {/* Left Column: Executive Biography & Philosophy */}
           <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 30 }}
-            animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="lg:col-span-5 flex flex-col justify-between"
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+            animate={visible ? { opacity: 1, y: 0 } : undefined}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-7 min-w-0"
           >
-            <div>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-extrabold text-foreground tracking-tight leading-[1.1] mb-6">
-                Enterprise technology leadership anchored in IT operations, service management, and cloud modernization.
-              </h2>
-              <p className="text-base text-muted-foreground leading-relaxed mb-8">
-                Partnering with engineering teams, CXOs, and global technology partners to deliver dependable infrastructure, robust security governance, and scalable cloud systems.
+            <p className="text-sm font-medium text-accent mb-2.5">About</p>
+            <h2 className="section-heading font-display font-semibold text-foreground mb-6">
+              Executive Profile
+            </h2>
+
+            <div className="space-y-4 text-muted-foreground body-lead max-w-[64ch]">
+              <p>
+                Kamlesh Prasad is a Chief Information Officer with deep enterprise experience spanning retail REIT operations, real estate transformation, global IT consulting (IBM and Accenture), and multi-region technical support services for India and the United States.
+              </p>
+              <p>
+                Over the past decade, he has led large-scale platform modernizations, M&amp;A technology integrations, enterprise service management (ITSM/ITIL), and 10,000+ asset lifecycle programs — delivering complex migrations and nationwide launches with zero data loss and disciplined SLA governance.
               </p>
             </div>
 
-            {/* Metrics Grid */}
-            <div className="grid grid-cols-2 gap-4 pt-6 border-t border-border">
-              {metrics.map((m) => (
-                <div
-                  key={m.label}
-                  className="p-4 border border-border/80 bg-card rounded-sm hover:border-accent/40 transition-colors"
-                >
-                  <p className="text-3xl sm:text-4xl font-display font-black text-accent tracking-tight">
-                    {m.value}
-                  </p>
-                  <p className="text-xs font-semibold text-foreground uppercase tracking-wide mt-1">
-                    {m.label}
-                  </p>
-                  <p className="text-[11px] text-muted-foreground mt-0.5">
-                    {m.sub}
-                  </p>
-                </div>
-              ))}
+            <div className="mt-8 pt-6 border-t border-border max-w-[64ch]">
+              <h3 className="text-base font-display font-semibold text-foreground mb-2">
+                Leadership Philosophy
+              </h3>
+              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                Technology leadership succeeds when resilience, security, and business clarity move together. Partnering closely with CXOs, business unit heads, and engineering teams, he prioritizes dependable execution, measurable governance, and pragmatic innovation over complexity.
+              </p>
             </div>
           </motion.div>
 
-          {/* Right Column: Detailed Narrative + Pillars */}
+          {/* Right Column: Key Leadership Responsibilities */}
           <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 30 }}
-            animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="lg:col-span-7 space-y-6"
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
+            animate={visible ? { opacity: 1, y: 0 } : undefined}
+            transition={{ duration: 0.4, delay: shouldReduceMotion ? 0 : 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-5 min-w-0"
           >
-            <div className="prose prose-slate dark:prose-invert max-w-none text-muted-foreground leading-relaxed space-y-4 text-base md:text-lg">
-              <p>
-                Senior IT Infrastructure &amp; Service Operations Leader with over <strong className="text-foreground font-semibold">22 years of enterprise experience</strong> across retail operations, enterprise consulting (IBM &amp; Accenture), and technical support services. Proven expertise in IT Service Management (ITIL/ITSM), enterprise IT asset lifecycles (10,000+ assets), and modernizing enterprise infrastructure across hybrid cloud, SAP, Salesforce, and Zero Trust cybersecurity architectures.
-              </p>
-              <p>
-                Track record of managing complex multi-site operations, overseeing enterprise ServiceDesk operations, enforcing strict SLA compliance, and leading infrastructure modernizations with zero data loss. Extensive hands-on and governance experience across high-availability architectures, cloud platforms, and cybersecurity frameworks.
-              </p>
-              <p className="text-base text-muted-foreground/90">
-                Collaborative leadership style with deep experience building resilient operational models, managing tier-one partners (IBM, Dell &amp; Accenture), and automating infrastructure workflows to enhance reliability, visibility, and business agility.
-              </p>
-            </div>
-
-            {/* Strategic Pillars List */}
-            <div className="pt-6 border-t border-border grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {corePillars.map((item) => (
-                <div
-                  key={item.title}
-                  className="p-4 border border-border bg-card/60 rounded-sm hover:border-accent/40 transition-colors"
-                >
-                  <div className="flex items-center gap-2.5 mb-2">
-                    <item.icon className="text-accent shrink-0" size={18} />
-                    <h3 className="font-semibold text-foreground text-sm font-display tracking-tight">
-                      {item.title}
-                    </h3>
-                  </div>
-                  <p className="text-xs text-muted-foreground leading-relaxed">
-                    {item.desc}
+            <h3 className="text-sm font-medium text-muted-foreground mb-4 lg:mt-10">
+              Key Leadership Responsibilities
+            </h3>
+            <div className="divide-y divide-border border-y border-border">
+              {responsibilities.map((item) => (
+                <div key={item.title} className="py-5 first:pt-4 last:pb-4">
+                  <h4 className="font-display text-base font-semibold text-foreground mb-1">
+                    {item.title}
+                  </h4>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {item.description}
                   </p>
                 </div>
               ))}

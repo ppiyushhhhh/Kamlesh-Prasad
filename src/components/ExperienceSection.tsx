@@ -1,23 +1,13 @@
-import { motion, AnimatePresence, useInView, useReducedMotion } from "framer-motion";
-import { useRef, useState } from "react";
-import {
-  Building2,
-  Calendar,
-  MapPin,
-  CheckCircle2,
-  ListFilter,
-  GitCommit,
-  Briefcase,
-  ChevronDown,
-  Sparkles,
-} from "lucide-react";
+import { useState, useRef } from "react";
+import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
+import { Building2, ChevronDown } from "lucide-react";
 
-import runwalLogo from "@/assets/logos/runwal-realty.jfif";
-import nexusLogo from "@/assets/logos/nexus-malls.png";
-import avenueLogo from "@/assets/logos/avenue-ecommerce.jfif";
-import accentureLogo from "@/assets/logos/accenture.jfif";
-import ibmLogo from "@/assets/logos/ibm.jfif";
-import sitelLogo from "@/assets/logos/sitel.jfif";
+import runwalLogo from "@/assets/optimized/logos/runwal-realty.webp";
+import nexusLogo from "@/assets/optimized/logos/nexus-malls.webp";
+import avenueLogo from "@/assets/optimized/logos/avenue-ecommerce.webp";
+import accentureLogo from "@/assets/optimized/logos/accenture.webp";
+import ibmLogo from "@/assets/optimized/logos/ibm.webp";
+import sitelLogo from "@/assets/optimized/logos/sitel.webp";
 
 const companyLogos: Record<string, string> = {
   "Runwal Realty": runwalLogo,
@@ -28,30 +18,6 @@ const companyLogos: Record<string, string> = {
   "Sitel India Pvt Ltd": sitelLogo,
 };
 
-const CompanyLogo = ({ name }: { name: string }) => {
-  const [failed, setFailed] = useState(false);
-  const src = companyLogos[name];
-
-  if (!src || failed) {
-    return (
-      <div className="w-10 h-10 border border-border bg-card flex items-center justify-center flex-shrink-0 text-muted-foreground">
-        <Building2 size={18} />
-      </div>
-    );
-  }
-
-  return (
-    <div className="w-11 h-11 bg-white p-1.5 border border-border flex items-center justify-center flex-shrink-0 shadow-xs rounded-sm">
-      <img
-        src={src}
-        alt={`${name} logo`}
-        className="max-w-[34px] max-h-[34px] object-contain"
-        onError={() => setFailed(true)}
-      />
-    </div>
-  );
-};
-
 interface Role {
   title: string;
   duration: string;
@@ -60,24 +26,28 @@ interface Role {
 }
 
 interface Company {
+  id: string;
   name: string;
   period: string;
-  tenure?: string;
-  domain: string;
-  executiveSummary: string;
-  keyMetrics: string[];
+  tenure: string;
+  primaryRole: string;
+  location: string;
+  summary: string;
+  outcomes: string;
   roles: Role[];
 }
 
 const experienceData: Company[] = [
   {
+    id: "runwal-realty",
     name: "Runwal Realty",
-    period: "MAY 2026 — PRESENT",
-    tenure: "Present",
-    domain: "Real Estate & Retail Transformation",
-    executiveSummary:
-      "Leading enterprise IT strategy, digital transformation, SAP & Salesforce architecture, and CISO cybersecurity governance with a Zero Trust posture as Chief Information Officer.",
-    keyMetrics: ["Chief Information Officer", "Zero Trust Posture", "SAP & Salesforce", "Cloud & AI/ML"],
+    period: "May 2026 – Present",
+    tenure: "Current",
+    primaryRole: "Chief Information Officer",
+    location: "Mumbai, India",
+    summary:
+      "Leading enterprise IT strategy, digital transformation, SAP & Salesforce modernization, and Zero Trust cybersecurity governance across real estate and retail operations.",
+    outcomes: "Enterprise CIO · SAP & Salesforce · AI/ML & IoT · Zero Trust",
     roles: [
       {
         title: "Chief Information Officer",
@@ -87,7 +57,7 @@ const experienceData: Company[] = [
           "Direct enterprise information technology strategy, digital transformation, and cybersecurity governance across Runwal Realty.",
           "Drive AI/ML integration, IoT for retail and real estate, and enterprise cloud modernization.",
           "Oversee core enterprise platforms including SAP, Salesforce (SFDC), omnichannel retail, and high-availability infrastructure.",
-          "Head the Information Security & Cyber Security practice, enforcing an uncompromising Zero Trust posture and regulatory compliance.",
+          "Head the Information Security & Cyber Security practice, enforcing a Zero Trust posture and regulatory compliance.",
         ],
       },
       {
@@ -103,13 +73,15 @@ const experienceData: Company[] = [
     ],
   },
   {
+    id: "nexus-malls",
     name: "Nexus Malls",
-    period: "DEC 2017 — MAY 2026",
-    tenure: "8+ years",
-    domain: "Retail REIT Infrastructure & CISO Practice",
-    executiveSummary:
-      "Scaled IT ecosystem from 2 to 20+ mega malls with Zero Data Loss, oversaw ₹250M annual budget, 100% SSO, 98% Cloud compute, and established CISO governance.",
-    keyMetrics: ["2 to 20+ Malls Scaled", "₹250M IT Budget", "100% SSO", "98% Cloud Compute", "REIT ERM 3.2"],
+    period: "Dec 2017 – May 2026",
+    tenure: "8+ yrs",
+    primaryRole: "General Manager – IT & Cyber Security",
+    location: "Mumbai, India",
+    summary:
+      "Scaled Pan-India retail REIT IT operations from 2 to 20+ mega properties with zero data loss, governed a ₹250M annual IT budget, and established the CISO practice.",
+    outcomes: "2 to 20+ Malls · ₹250M Budget · 98% Cloud · 100% SSO · REIT ERM 3.2",
     roles: [
       {
         title: "General Manager – Information Technology & Cyber Security",
@@ -125,15 +97,14 @@ const experienceData: Company[] = [
         ],
       },
       {
-        title: "Key Strategic Milestones at Nexus",
+        title: "Key Strategic Milestones",
         duration: "Leadership Impact",
         location: "Pan-India",
         highlights: [
           "Scaled IT operations from 2 malls to 20+ properties with seamless data migration and zero data loss.",
-          "Established and directed CISO practice for the entire organization.",
+          "Established and directed the CISO practice for the entire organization.",
           "Executed 4 comprehensive VAPT cycles with Red and Blue Teams across mobile and omnichannel platforms.",
-          "Implemented 100% SSO (Single Sign-On) across all enterprise applications.",
-          "Spearheaded SIEM deployment and enhanced endpoint defense via EDR and Zscaler.",
+          "Implemented 100% SSO (Single Sign-On) across all enterprise applications and deployed SIEM, EDR, and Zscaler.",
           "Completed post-listing ERM audit, achieving a risk score of 3.2 (benchmark within REIT).",
           "Supported Nexus One platform deployment across 13 malls, onboarding 400,000+ customers.",
           "Transformed Nexus into a 98% Cloud Compute organization across SaaS, PaaS, and IaaS.",
@@ -143,13 +114,15 @@ const experienceData: Company[] = [
     ],
   },
   {
+    id: "avenue-ecommerce",
     name: "Avenue E-Commerce Limited",
-    period: "2015 — 2017",
-    tenure: "3 years",
-    domain: "E-Commerce Startup & High-Availability Infra",
-    executiveSummary:
-      "Architected 3-Tier DC/DR/NDR infrastructure, deployed 1,100 VMs, MPLS network, and launched 60 stores with zero downtime.",
-    keyMetrics: ["3-Tier DC/DR/NDR", "1,100 VMs", "60 Stores Zero Downtime", "Radware GSLB/SLB"],
+    period: "2015 – 2017",
+    tenure: "3 yrs",
+    primaryRole: "Manager – IT Infrastructure / Start-Up Lead",
+    location: "Mumbai, India",
+    summary:
+      "Architected a 3-Tier DC/DR/NDR data center foundation, deployed 1,100 VMs with MPLS networking, and launched 60 stores with zero downtime.",
+    outcomes: "3-Tier DC/DR/NDR · 1,100 VMs · 60 Stores Live · Zero Downtime",
     roles: [
       {
         title: "Manager – IT Infrastructure / Start-Up Lead",
@@ -166,13 +139,15 @@ const experienceData: Company[] = [
     ],
   },
   {
+    id: "accenture",
     name: "Accenture Consulting Services",
-    period: "2014 — 2015",
-    tenure: "1 year",
-    domain: "Global Enterprise Consulting",
-    executiveSummary:
-      "Led infrastructure consulting assignments for Raymond Limited across 13 portfolio companies, data migration, and life-cycle security for 10,000+ assets.",
-    keyMetrics: ["Raymond Limited", "13 Portfolio Companies", "10,000+ Assets", "PAN-India Logistics"],
+    period: "2014 – 2015",
+    tenure: "1 yr",
+    primaryRole: "Consulting – IT Infrastructure",
+    location: "Mumbai, India",
+    summary:
+      "Led infrastructure consulting for Raymond Limited across 13 portfolio companies, overseeing data migration, server consolidation, and 10,000+ IT assets.",
+    outcomes: "Raymond Limited · 13 Companies · 10,000+ Assets Managed",
     roles: [
       {
         title: "Consulting – IT Infrastructure",
@@ -188,13 +163,15 @@ const experienceData: Company[] = [
     ],
   },
   {
+    id: "ibm",
     name: "IBM India Pvt Ltd",
-    period: "2007 — 2014",
-    tenure: "7 years",
-    domain: "Enterprise Infrastructure & Operations",
-    executiveSummary:
-      "Delivered multi-OS infrastructure across AIX, UNIX, VMware, and Windows for Telco and BFSI clients across India & Africa; led US technical support at IBM Daksh.",
-    keyMetrics: ["AIX / HP UNIX / VMware", "West India Delivery Lead", "IBM Tivoli & HP Data Protector", "India & Zambia"],
+    period: "2007 – 2014",
+    tenure: "7 yrs",
+    primaryRole: "Server Support & IT Infrastructure Delivery Lead",
+    location: "India & Zambia",
+    summary:
+      "Delivered multi-OS enterprise infrastructure across AIX, UNIX, VMware, and Windows for Telco and BFSI clients; previously managed US technical support at IBM Daksh.",
+    outcomes: "AIX / UNIX / VMware · West India Delivery Lead · India & Africa",
     roles: [
       {
         title: "Server Support Delivery Lead & IT Infrastructure Lead",
@@ -218,13 +195,15 @@ const experienceData: Company[] = [
     ],
   },
   {
+    id: "sitel",
     name: "Sitel India Pvt Ltd",
-    period: "2003 — 2007",
-    tenure: "4 years",
-    domain: "Technical Support Services & Operations",
-    executiveSummary:
-      "Managed business outsourcing and technical support operations for AOL, Earthlink, and Dell Tech Support.",
-    keyMetrics: ["Dell Tech Support", "AOL & Earthlink", "Quality SLAs", "Team Governance"],
+    period: "2003 – 2007",
+    tenure: "4 yrs",
+    primaryRole: "Team Manager",
+    location: "Mumbai & Hyderabad",
+    summary:
+      "Managed business outsourcing and technical support operations for AOL, Earthlink, and Dell Tech Support with disciplined SLA and quality governance.",
+    outcomes: "Dell Tech Support · AOL & Earthlink · Quality SLAs",
     roles: [
       {
         title: "Team Manager",
@@ -239,272 +218,222 @@ const experienceData: Company[] = [
   },
 ];
 
-const ExperienceSection = () => {
-  const [viewMode, setViewMode] = useState<"detailed" | "timeline">("detailed");
-  const [expandedTimelineIndex, setExpandedTimelineIndex] = useState<number | null>(null);
-  const ref = useRef(null);
-  const shouldReduceMotion = useReducedMotion();
-  const inView = useInView(ref, { once: true, margin: "0px 0px -40px 0px" });
-  const isVisible = inView || shouldReduceMotion;
+const CompanyLogo = ({ name }: { name: string }) => {
+  const [failed, setFailed] = useState(false);
+  const src = companyLogos[name];
+
+  if (!src || failed) {
+    return (
+      <div className="w-11 h-11 rounded-lg border border-border bg-secondary flex items-center justify-center shrink-0 text-muted-foreground">
+        <Building2 size={18} strokeWidth={1.75} />
+      </div>
+    );
+  }
 
   return (
-    <section id="experience" className="section-padding bg-section-alt border-b border-border/80 scroll-mt-16">
-      <div className="container mx-auto max-w-7xl" ref={ref}>
-        {/* Section Header with View Toggle */}
+    <div className="w-11 h-11 rounded-lg border border-border bg-white p-1.5 flex items-center justify-center shrink-0 overflow-hidden">
+      <img
+        src={src}
+        alt={`${name} logo`}
+        width={34}
+        height={34}
+        loading="lazy"
+        decoding="async"
+        className="w-full h-full object-contain"
+        onError={() => setFailed(true)}
+      />
+    </div>
+  );
+};
+
+const ExperienceSection = () => {
+  const [expandedIds, setExpandedIds] = useState<string[]>(["runwal-realty"]);
+  const ref = useRef<HTMLDivElement>(null);
+  const shouldReduceMotion = useReducedMotion();
+  const inView = useInView(ref, { once: true, margin: "0px 0px -40px 0px" });
+  const visible = inView || shouldReduceMotion;
+
+  const allExpanded = expandedIds.length === experienceData.length;
+
+  const toggleCompany = (id: string) => {
+    setExpandedIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
+
+  const toggleAll = () => {
+    setExpandedIds(allExpanded ? ["runwal-realty"] : experienceData.map((c) => c.id));
+  };
+
+  return (
+    <section
+      id="experience"
+      className="section-padding bg-section-alt border-b border-border"
+    >
+      <div ref={ref} className="container-exec">
+        {/* Section Header */}
         <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.5 }}
-          className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-12 pb-4 border-b border-border/60"
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+          animate={visible ? { opacity: 1, y: 0 } : undefined}
+          transition={{ duration: 0.4 }}
+          className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10"
         >
-          <div className="flex items-center gap-3">
-            <span className="font-mono text-xs font-bold text-accent tracking-widest uppercase">
-              02 / PROFESSIONAL EXPERIENCE
-            </span>
-            <span className="h-[1px] w-12 bg-accent/40" />
-            <span className="text-xs uppercase font-mono tracking-wider text-muted-foreground hidden sm:inline">
-              Executive Leadership Timeline
-            </span>
+          <div>
+            <p className="text-sm font-medium text-accent mb-2.5">Career History</p>
+            <h2 className="section-heading font-display font-semibold text-foreground">
+              Professional Experience
+            </h2>
           </div>
 
-          {/* View Toggle Segmented Control */}
-          <div className="inline-flex items-center p-1 bg-card border border-border rounded-lg text-xs font-mono self-start sm:self-auto shadow-xs">
-            <button
-              type="button"
-              onClick={() => setViewMode("detailed")}
-              aria-pressed={viewMode === "detailed"}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md transition-all ${
-                viewMode === "detailed"
-                  ? "bg-foreground text-background font-bold shadow-xs"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              <ListFilter size={13} />
-              <span>Detailed View</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewMode("timeline")}
-              aria-pressed={viewMode === "timeline"}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md transition-all ${
-                viewMode === "timeline"
-                  ? "bg-foreground text-background font-bold shadow-xs"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              <GitCommit size={13} />
-              <span>Executive Timeline</span>
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={toggleAll}
+            className="self-start sm:self-auto inline-flex items-center gap-1.5 min-h-[40px] px-4 rounded-lg border border-border bg-card text-sm font-medium text-foreground hover:bg-secondary transition-colors duration-150"
+          >
+            <span>{allExpanded ? "Collapse All" : "Expand All"}</span>
+            <ChevronDown
+              size={15}
+              strokeWidth={1.75}
+              className={`transition-transform duration-200 ${allExpanded ? "rotate-180" : ""}`}
+            />
+          </button>
         </motion.div>
 
-        {/* Dynamic View Content */}
-        <AnimatePresence mode="wait">
-          {viewMode === "detailed" ? (
-            /* DETAILED EDITORIAL VIEW */
-            <motion.div
-              key="detailed-view"
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.3 }}
-              className="space-y-14"
-            >
-              {experienceData.map((company, cIndex) => (
-                <div
-                  key={company.name}
-                  className="border-b border-border pb-12 last:border-b-0 last:pb-0"
-                >
-                  {/* Company Header Row */}
-                  <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start mb-6">
-                    <div className="md:col-span-4">
-                      <div className="inline-block font-mono text-xs font-bold text-accent tracking-widest uppercase mb-1">
-                        {company.period}
-                      </div>
-                      <div className="flex items-center gap-3">
-                        <CompanyLogo name={company.name} />
-                        <div>
-                          <h3 className="text-xl md:text-2xl font-display font-bold text-foreground">
+        {/* Subtle Vertical Timeline */}
+        <div className="relative pl-5 sm:pl-8">
+          <div
+            className="absolute left-[7px] sm:left-[11px] top-3 bottom-3 w-px bg-border"
+            aria-hidden="true"
+          />
+
+          <div className="divide-y divide-border border-y border-border">
+            {experienceData.map((company, idx) => {
+              const isExpanded = expandedIds.includes(company.id);
+              const isCurrent = idx === 0;
+              const panelId = `exp-panel-${company.id}`;
+
+              return (
+                <div key={company.id} className="relative py-5 sm:py-6">
+                  {/* Timeline Node */}
+                  <span
+                    className={`absolute -left-5 sm:-left-8 top-[30px] w-[15px] h-[15px] rounded-full border-2 flex items-center justify-center ${
+                      isCurrent
+                        ? "border-accent bg-accent/20"
+                        : "border-border bg-background"
+                    }`}
+                    aria-hidden="true"
+                  >
+                    {isCurrent && <span className="w-1.5 h-1.5 rounded-full bg-accent" />}
+                  </span>
+
+                  {/* Company Header Button */}
+                  <button
+                    type="button"
+                    onClick={() => toggleCompany(company.id)}
+                    aria-expanded={isExpanded}
+                    aria-controls={panelId}
+                    className="w-full text-left group flex flex-col md:flex-row md:items-start gap-3 md:gap-6 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <div className="flex items-start gap-3.5 min-w-0 flex-1">
+                      <CompanyLogo name={company.name} />
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                          <h3 className="font-display text-lg sm:text-xl font-semibold text-foreground group-hover:text-accent transition-colors">
                             {company.name}
                           </h3>
-                          {company.tenure && (
-                            <p className="text-xs font-mono text-muted-foreground">
-                              {company.tenure} &bull; {company.domain}
-                            </p>
-                          )}
+                          <span className="text-xs font-medium text-muted-foreground">
+                            {company.tenure}
+                          </span>
                         </div>
+                        <p className="text-sm font-medium text-foreground/85 mt-0.5">
+                          {company.primaryRole}
+                        </p>
+                        <p className="text-xs text-muted-foreground mt-1 md:hidden">
+                          {company.period} · {company.location}
+                        </p>
+                        <p className="text-sm text-muted-foreground leading-relaxed mt-2 max-w-[68ch]">
+                          {company.summary}
+                        </p>
+                        <p className="text-xs font-medium text-accent mt-2">
+                          {company.outcomes}
+                        </p>
                       </div>
                     </div>
 
-                    {/* Roles Stack */}
-                    <div className="md:col-span-8 space-y-8">
-                      {company.roles.map((role) => (
-                        <div
-                          key={role.title}
-                          className="border-l-2 border-border pl-6 relative space-y-3"
-                        >
-                          {/* Timeline dot */}
-                          <span className="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-accent" />
-
-                          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-                            <h4 className="text-base md:text-lg font-display font-bold text-foreground">
-                              {role.title}
-                            </h4>
-                            <div className="flex items-center gap-3 text-xs font-mono text-muted-foreground">
-                              {role.duration && (
-                                <span className="flex items-center gap-1">
-                                  <Calendar size={13} className="text-accent" />
-                                  {role.duration}
-                                </span>
-                              )}
-                              {role.location && (
-                                <span className="flex items-center gap-1">
-                                  <MapPin size={13} />
-                                  {role.location}
-                                </span>
-                              )}
-                            </div>
-                          </div>
-
-                          {/* Highlights */}
-                          <ul className="space-y-2 pt-1">
-                            {role.highlights.map((h, hIdx) => (
-                              <li
-                                key={hIdx}
-                                className="text-sm text-muted-foreground flex items-start gap-2.5 leading-relaxed"
-                              >
-                                <span className="w-1.5 h-1.5 bg-accent shrink-0 mt-2 rounded-[1px]" />
-                                <span>{h}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </motion.div>
-          ) : (
-            /* EXECUTIVE TIMELINE VIEW (Visual Milestones) */
-            <motion.div
-              key="timeline-view"
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.3 }}
-              className="relative py-4"
-            >
-              {/* Central Glowing Guide Rail */}
-              <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-accent via-accent/40 to-border/40 transform md:-translate-x-1/2" />
-
-              <div className="space-y-10">
-                {experienceData.map((company, idx) => {
-                  const isEven = idx % 2 === 0;
-                  const isExpanded = expandedTimelineIndex === idx;
-
-                  return (
-                    <div
-                      key={company.name}
-                      className={`relative flex flex-col md:flex-row items-start ${
-                        isEven ? "md:flex-row" : "md:flex-row-reverse"
-                      }`}
-                    >
-                      {/* Timeline Node Icon Indicator */}
-                      <div className="absolute left-4 md:left-1/2 transform -translate-x-1/2 w-8 h-8 rounded-full border-2 border-accent bg-card flex items-center justify-center text-accent shadow-sm z-10">
-                        <Briefcase size={14} />
+                    <div className="flex items-center justify-between md:justify-end gap-4 shrink-0 md:pt-1">
+                      <div className="hidden md:block text-right">
+                        <p className="text-sm font-medium text-foreground whitespace-nowrap">
+                          {company.period}
+                        </p>
+                        <p className="text-xs text-muted-foreground mt-0.5">
+                          {company.location}
+                        </p>
                       </div>
-
-                      {/* Content Card with Left Padding on Mobile */}
-                      <div
-                        className={`w-full md:w-[calc(50%-36px)] pl-12 md:pl-0 ${
-                          isEven ? "md:pr-4" : "md:pl-4"
-                        }`}
+                      <span
+                        className="w-9 h-9 inline-flex items-center justify-center rounded-md border border-border bg-card text-muted-foreground group-hover:text-foreground group-hover:bg-secondary transition-colors"
+                        aria-hidden="true"
                       >
-                        <div className="border border-border bg-card rounded-xl p-5 hover:border-accent/50 transition-all shadow-xs group">
-                          {/* Year & Tenure Strip */}
-                          <div className="flex items-center justify-between gap-2 mb-3">
-                            <span className="font-mono text-xs font-bold text-accent tracking-wider uppercase bg-accent/10 px-2 py-0.5 rounded-xs">
-                              {company.period}
-                            </span>
-                            {company.tenure && (
-                              <span className="font-mono text-[11px] text-muted-foreground border border-border px-2 py-0.5 rounded-full">
-                                {company.tenure}
-                              </span>
-                            )}
-                          </div>
-
-                          {/* Company & Role Header */}
-                          <div className="flex items-start gap-3 mb-3">
-                            <CompanyLogo name={company.name} />
-                            <div>
-                              <h3 className="font-display font-bold text-base md:text-lg text-foreground group-hover:text-accent transition-colors">
-                                {company.name}
-                              </h3>
-                              <p className="text-xs text-muted-foreground font-mono">
-                                {company.roles[0]?.title}
-                              </p>
-                            </div>
-                          </div>
-
-                          {/* Executive Impact Statement */}
-                          <p className="text-xs text-foreground/90 leading-relaxed mb-3.5 bg-muted/40 p-3 rounded-lg border border-border/60">
-                            {company.executiveSummary}
-                          </p>
-
-                          {/* Key Metric Tags */}
-                          <div className="flex flex-wrap gap-1.5 mb-3">
-                            {company.keyMetrics.map((metric) => (
-                              <span
-                                key={metric}
-                                className="font-mono text-[10px] px-2 py-0.5 rounded bg-muted text-muted-foreground border border-border/80"
-                              >
-                                {metric}
-                              </span>
-                            ))}
-                          </div>
-
-                          {/* Collapsible Deep-Dive Details */}
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setExpandedTimelineIndex(isExpanded ? null : idx)
-                            }
-                            className="inline-flex items-center gap-1 text-[11px] font-mono text-accent hover:underline cursor-pointer"
-                          >
-                            <span>{isExpanded ? "Hide Details" : "View Full Highlights"}</span>
-                            <ChevronDown
-                              size={12}
-                              className={`transition-transform duration-200 ${
-                                isExpanded ? "rotate-180" : ""
-                              }`}
-                            />
-                          </button>
-
-                          {isExpanded && (
-                            <motion.div
-                              initial={{ opacity: 0, height: 0 }}
-                              animate={{ opacity: 1, height: "auto" }}
-                              exit={{ opacity: 0, height: 0 }}
-                              className="mt-3 pt-3 border-t border-border space-y-2 text-xs text-muted-foreground"
-                            >
-                              {company.roles.flatMap((r) => r.highlights).map((h, hIdx) => (
-                                <div key={hIdx} className="flex items-start gap-2">
-                                  <CheckCircle2 size={12} className="text-accent shrink-0 mt-0.5" />
-                                  <span>{h}</span>
-                                </div>
-                              ))}
-                            </motion.div>
-                          )}
-                        </div>
-                      </div>
+                        <ChevronDown
+                          size={16}
+                          strokeWidth={1.75}
+                          className={`transition-transform duration-200 ${isExpanded ? "rotate-180" : ""}`}
+                        />
+                      </span>
                     </div>
-                  );
-                })}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+                  </button>
+
+                  {/* Expandable Roles & Responsibilities */}
+                  <AnimatePresence initial={false}>
+                    {isExpanded && (
+                      <motion.div
+                        id={panelId}
+                        role="region"
+                        aria-label={`${company.name} responsibilities`}
+                        initial={shouldReduceMotion ? false : { height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={shouldReduceMotion ? undefined : { height: 0, opacity: 0 }}
+                        transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                        className="overflow-hidden"
+                      >
+                        <div className="pt-5 sm:pl-[58px] space-y-5">
+                          {company.roles.map((role) => (
+                            <div
+                              key={role.title}
+                              className="border-l border-border pl-4 sm:pl-5 space-y-2"
+                            >
+                              <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5">
+                                <h4 className="font-display text-sm sm:text-[15px] font-semibold text-foreground">
+                                  {role.title}
+                                </h4>
+                                <span className="text-xs text-muted-foreground whitespace-nowrap">
+                                  {role.duration} · {role.location}
+                                </span>
+                              </div>
+                              <ul className="space-y-1.5">
+                                {role.highlights.map((highlight, hIdx) => (
+                                  <li
+                                    key={hIdx}
+                                    className="text-sm text-muted-foreground leading-relaxed flex items-start gap-2.5"
+                                  >
+                                    <span
+                                      className="w-1 h-1 rounded-full bg-accent shrink-0 mt-[9px]"
+                                      aria-hidden="true"
+                                    />
+                                    <span>{highlight}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          ))}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </div>
+        </div>
       </div>
     </section>
   );

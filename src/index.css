@@ -5,108 +5,107 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
   @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
+    html {
+      scroll-behavior: auto;
+    }
   }
   section[id] {
-    scroll-margin-top: 5rem;
+    scroll-margin-top: 4.75rem;
   }
-}
 
-@layer base {
   :root {
-    --background: 0 0% 99%;
-    --foreground: 240 10% 4%;
+    /* Light Mode — Executive Editorial Palette */
+    --bg-primary: #ffffff;
+    --bg-secondary: #f7f8fa;
+    --bg-card: #ffffff;
+    --border-subtle: #e5e7eb;
+    --text-primary: #171717;
+    --text-secondary: #525866;
+    --accent-color: #80662f;
+    --accent-hover: #695326;
+
+    /* Shadcn HSL tokens synchronized with palette */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 9%;
 
     --card: 0 0% 100%;
-    --card-foreground: 240 10% 4%;
+    --card-foreground: 0 0% 9%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 4%;
+    --popover-foreground: 0 0% 9%;
 
-    --primary: 240 10% 4%;
+    --primary: 0 0% 9%;
     --primary-foreground: 0 0% 98%;
 
-    --secondary: 240 5% 94%;
-    --secondary-foreground: 240 10% 4%;
+    --secondary: 220 23% 97%;
+    --secondary-foreground: 0 0% 9%;
 
-    --muted: 240 5% 96%;
-    --muted-foreground: 240 4% 46%;
+    --muted: 220 20% 96%;
+    --muted-foreground: 222 11% 36%;
 
-    --accent: 240 10% 4%;
+    --accent: 41 46% 34%;
     --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84% 60%;
+    --destructive: 0 72% 45%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 240 6% 90%;
-    --input: 240 6% 90%;
-    --ring: 240 10% 4%;
+    --border: 220 13% 91%;
+    --input: 220 13% 88%;
+    --ring: 41 46% 34%;
 
-    --radius: 0.25rem;
+    --radius: 0.5rem;
 
-    --hero-bg: 240 10% 4%;
-    --hero-foreground: 0 0% 100%;
-    --hero-muted: 240 5% 65%;
-
-    --section-alt: 240 5% 96.5%;
-    --gold: 240 10% 4%;
-
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 10% 4%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 10% 4%;
-    --sidebar-border: 240 6% 90%;
-    --sidebar-ring: 240 10% 4%;
+    --section-alt: 220 23% 97%;
+    --gold: 41 46% 34%;
+    --gold-hover: 40 47% 28%;
   }
 
   .dark {
-    --background: 240 10% 4%;
-    --foreground: 0 0% 98%;
+    /* Dark Mode — Executive Editorial Palette */
+    --bg-primary: #101112;
+    --bg-secondary: #17191c;
+    --bg-card: #1c1e21;
+    --border-subtle: #2c2f33;
+    --text-primary: #f5f5f5;
+    --text-secondary: #a9afb8;
+    --accent-color: #c5ac7b;
+    --accent-hover: #d8c49e;
 
-    --card: 240 8% 7%;
-    --card-foreground: 0 0% 98%;
+    /* Shadcn HSL tokens synchronized with palette */
+    --background: 210 6% 7%;
+    --foreground: 0 0% 96%;
 
-    --popover: 240 8% 7%;
-    --popover-foreground: 0 0% 98%;
+    --card: 216 8% 12%;
+    --card-foreground: 0 0% 96%;
 
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 10% 4%;
+    --popover: 216 8% 12%;
+    --popover-foreground: 0 0% 96%;
 
-    --secondary: 240 6% 12%;
-    --secondary-foreground: 0 0% 90%;
+    --primary: 0 0% 96%;
+    --primary-foreground: 210 6% 7%;
 
-    --muted: 240 6% 10%;
-    --muted-foreground: 240 5% 64%;
+    --secondary: 216 10% 10%;
+    --secondary-foreground: 0 0% 96%;
 
-    --accent: 0 0% 100%;
-    --accent-foreground: 240 10% 4%;
+    --muted: 216 9% 13%;
+    --muted-foreground: 216 9% 69%;
 
-    --destructive: 0 62% 50%;
+    --accent: 40 39% 63%;
+    --accent-foreground: 210 6% 7%;
+
+    --destructive: 0 62% 55%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 240 6% 15%;
-    --input: 240 6% 15%;
-    --ring: 0 0% 100%;
+    --border: 214 7% 19%;
+    --input: 214 7% 22%;
+    --ring: 40 39% 63%;
 
-    --hero-bg: 240 10% 3%;
-    --hero-foreground: 0 0% 100%;
-    --hero-muted: 240 5% 64%;
-
-    --section-alt: 240 8% 6%;
-    --gold: 0 0% 100%;
-
-    --sidebar-background: 240 10% 4%;
-    --sidebar-foreground: 0 0% 98%;
-    --sidebar-primary: 0 0% 98%;
-    --sidebar-primary-foreground: 240 10% 4%;
-    --sidebar-accent: 240 6% 10%;
-    --sidebar-accent-foreground: 0 0% 98%;
-    --sidebar-border: 240 6% 15%;
-    --sidebar-ring: 0 0% 100%;
+    --section-alt: 216 10% 10%;
+    --gold: 40 39% 63%;
+    --gold-hover: 39 43% 73%;
   }
 }
 
@@ -116,42 +115,62 @@
   }
 
   body {
-    @apply bg-background text-foreground antialiased selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    @apply bg-background text-foreground antialiased;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    transition: background-color 200ms ease, color 200ms ease;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-    letter-spacing: -0.025em;
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--accent-color);
+    color: #101112;
   }
 }
 
 @layer utilities {
   .section-padding {
-    @apply px-6 py-20 md:px-12 lg:px-20 xl:px-28;
+    padding-top: clamp(2.75rem, 6vw, 6.25rem);
+    padding-bottom: clamp(2.75rem, 6vw, 6.25rem);
+    padding-left: clamp(1rem, 4vw, 3rem);
+    padding-right: clamp(1rem, 4vw, 3rem);
   }
 
-  .hero-gradient {
-    background: radial-gradient(100% 100% at 50% 0%, #16171E 0%, #0A0A0C 100%);
+  .container-exec {
+    width: 100%;
+    max-width: 1280px;
+    margin-left: auto;
+    margin-right: auto;
   }
 
-  .tech-grid {
-    background-size: 32px 32px;
-    background-image: 
-      linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  .hero-headline {
+    font-size: clamp(2.25rem, 5.2vw, 4.75rem);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
   }
 
-  .tech-grid-light {
-    background-size: 32px 32px;
-    background-image: 
-      linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+  .section-heading {
+    font-size: clamp(1.875rem, 3vw, 2.625rem);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
   }
 
-  .editorial-rule {
-    @apply border-t border-border/70;
+  .body-lead {
+    font-size: clamp(1rem, 1.15vw, 1.125rem);
+    line-height: 1.65;
   }
 }
-
-
